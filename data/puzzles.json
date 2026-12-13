@@ -15,21 +15,253 @@
   "puzzles": [
     {
       "answer": "Keanu Reeves",
-      "aliases": ["Keanu"],
       "hint": "Actor",
       "images": ["images/keanu-reeves/1.jpg"]
     },
     {
       "answer": "Taylor Swift",
-      "aliases": ["Taylor"],
       "hint": "Singer-songwriter",
       "images": ["images/taylor-swift/1.jpg"]
     },
     {
       "answer": "Zendaya",
-      "aliases": ["Zendaya Coleman"],
       "hint": "Actor and singer",
       "images": ["images/zendaya/1.jpg"]
+    },
+    {
+      "answer": "Tom Hanks",
+      "hint": "Actor",
+      "images": ["images/tom-hanks/1.jpg"]
+    },
+    {
+      "answer": "Beyoncé",
+      "hint": "Singer",
+      "images": ["images/beyonce/1.jpg"]
+    },
+    {
+      "answer": "Brad Pitt",
+      "hint": "Actor",
+      "images": ["images/brad-pitt/1.jpg"]
+    },
+    {
+      "answer": "Rihanna",
+      "hint": "Singer",
+      "images": ["images/rihanna/1.jpg"]
+    },
+    {
+      "answer": "Leonardo DiCaprio",
+      "hint": "Actor",
+      "images": ["images/leonardo-dicaprio/1.jpg"]
+    },
+    {
+      "answer": "Margot Robbie",
+      "hint": "Actor",
+      "images": ["images/margot-robbie/1.jpg"]
+    },
+    {
+      "answer": "Dwayne Johnson",
+      "hint": "Actor and former wrestler",
+      "images": ["images/dwayne-johnson/1.jpg"]
+    },
+    {
+      "answer": "Billie Eilish",
+      "hint": "Singer-songwriter",
+      "images": ["images/billie-eilish/1.jpg"]
+    },
+    {
+      "answer": "Ryan Gosling",
+      "hint": "Actor",
+      "images": ["images/ryan-gosling/1.jpg"]
+    },
+    {
+      "answer": "Emma Watson",
+      "hint": "Actor",
+      "images": ["images/emma-watson/1.jpg"]
+    },
+    {
+      "answer": "Cristiano Ronaldo",
+      "hint": "Footballer",
+      "images": ["images/cristiano-ronaldo/1.jpg"]
+    },
+    {
+      "answer": "Lionel Messi",
+      "hint": "Footballer",
+      "images": ["images/lionel-messi/1.jpg"]
+    },
+    {
+      "answer": "Adele",
+      "hint": "Singer-songwriter",
+      "images": ["images/adele/1.jpg"]
+    },
+    {
+      "answer": "Will Smith",
+      "hint": "Actor and rapper",
+      "images": ["images/will-smith/1.jpg"]
+    },
+    {
+      "answer": "Jennifer Lawrence",
+      "hint": "Actor",
+      "images": ["images/jennifer-lawrence/1.jpg"]
+    },
+    {
+      "answer": "Timothée Chalamet",
+      "hint": "Actor",
+      "images": ["images/timothee-chalamet/1.jpg"]
+    },
+    {
+      "answer": "Scarlett Johansson",
+      "hint": "Actor",
+      "images": ["images/scarlett-johansson/1.jpg"]
+    },
+    {
+      "answer": "Ariana Grande",
+      "hint": "Singer",
+      "images": ["images/ariana-grande/1.jpg"]
+    },
+    {
+      "answer": "Dua Lipa",
+      "hint": "Singer",
+      "images": ["images/dua-lipa/1.jpg"]
+    },
+    {
+      "answer": "Drake",
+      "hint": "Rapper",
+      "images": ["images/drake/1.jpg"]
+    },
+    {
+      "answer": "The Weeknd",
+      "hint": "Singer",
+      "images": ["images/the-weeknd/1.jpg"]
+    },
+    {
+      "answer": "Harry Styles",
+      "hint": "Singer",
+      "images": ["images/harry-styles/1.jpg"]
+    },
+    {
+      "answer": "Ed Sheeran",
+      "hint": "Singer-songwriter",
+      "images": ["images/ed-sheeran/1.jpg"]
+    },
+    {
+      "answer": "Olivia Rodrigo",
+      "hint": "Singer-songwriter",
+      "images": ["images/olivia-rodrigo/1.jpg"]
+    },
+    {
+      "answer": "Sabrina Carpenter",
+      "hint": "Singer and actor",
+      "images": ["images/sabrina-carpenter/1.jpg"]
+    },
+    {
+      "answer": "Lady Gaga",
+      "hint": "Singer and actor",
+      "images": ["images/lady-gaga/1.jpg"]
+    },
+    {
+      "answer": "Bruno Mars",
+      "hint": "Singer",
+      "images": ["images/bruno-mars/1.jpg"]
+    },
+    {
+      "answer": "Justin Bieber",
+      "hint": "Singer",
+      "images": ["images/justin-bieber/1.jpg"]
+    },
+    {
+      "answer": "Miley Cyrus",
+      "hint": "Singer and actor",
+      "images": ["images/miley-cyrus/1.jpg"]
+    },
+    {
+      "answer": "Selena Gomez",
+      "hint": "Singer and actor",
+      "images": ["images/selena-gomez/1.jpg"]
+    },
+    {
+      "answer": "Shakira",
+      "hint": "Singer",
+      "images": ["images/shakira/1.jpg"]
+    },
+    {
+      "answer": "Bad Bunny",
+      "hint": "Rapper and singer",
+      "images": ["images/bad-bunny/1.jpg"]
+    },
+    {
+      "answer": "Doja Cat",
+      "hint": "Rapper and singer",
+      "images": ["images/doja-cat/1.jpg"]
+    },
+    {
+      "answer": "SZA",
+      "hint": "Singer-songwriter",
+      "images": ["images/sza/1.jpg"]
+    },
+    {
+      "answer": "Kendrick Lamar",
+      "hint": "Rapper",
+      "images": ["images/kendrick-lamar/1.jpg"]
+    },
+    {
+      "answer": "Eminem",
+      "hint": "Rapper",
+      "images": ["images/eminem/1.jpg"]
+    },
+    {
+      "answer": "Serena Williams",
+      "hint": "Tennis player",
+      "images": ["images/serena-williams/1.jpg"]
+    },
+    {
+      "answer": "LeBron James",
+      "hint": "Basketball player",
+      "images": ["images/lebron-james/1.jpg"]
+    },
+    {
+      "answer": "Stephen Curry",
+      "hint": "Basketball player",
+      "images": ["images/stephen-curry/1.jpg"]
+    },
+    {
+      "answer": "Simone Biles",
+      "hint": "Gymnast",
+      "images": ["images/simone-biles/1.jpg"]
+    },
+    {
+      "answer": "Naomi Osaka",
+      "hint": "Tennis player",
+      "images": ["images/naomi-osaka/1.jpg"]
+    },
+    {
+      "answer": "Kylian Mbappé",
+      "hint": "Footballer",
+      "images": ["images/kylian-mbappe/1.jpg"]
+    },
+    {
+      "answer": "Neymar",
+      "hint": "Footballer",
+      "images": ["images/neymar/1.jpg"]
+    },
+    {
+      "answer": "David Beckham",
+      "hint": "Former footballer",
+      "images": ["images/david-beckham/1.jpg"]
+    },
+    {
+      "answer": "Oprah Winfrey",
+      "hint": "TV host",
+      "images": ["images/oprah-winfrey/1.jpg"]
+    },
+    {
+      "answer": "Gordon Ramsay",
+      "hint": "Chef and TV host",
+      "images": ["images/gordon-ramsay/1.jpg"]
+    },
+    {
+      "answer": "MrBeast",
+      "hint": "YouTuber",
+      "images": ["images/mrbeast/1.jpg"]
     }
   ]
 }

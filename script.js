@@ -60,7 +60,7 @@ function guess(text) {
     return;
   }
   $('guessError').hidden = true;
-  const ok = [puzzle.answer, ...(puzzle.aliases || [])].some(a => norm(a) === norm(text));
+  const ok = norm(puzzle.answer) === norm(text);
   st.guesses.push({ t: text, ok });
   if (ok || st.guesses.length >= TRIES) { st.done = true; if (!practice) record(ok); }
   if (!practice) put('backd:' + dayNo, st);
