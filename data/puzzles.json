@@ -1,0 +1,29 @@
+{
+  "startDate": "2026-12-13",
+  "names": [
+    "Keanu Reeves", "Taylor Swift", "Zendaya", "Tom Hanks", "Beyoncé", "Brad Pitt",
+    "Rihanna", "Leonardo DiCaprio", "Margot Robbie", "Dwayne Johnson", "Billie Eilish",
+    "Ryan Gosling", "Emma Watson", "Cristiano Ronaldo", "Lionel Messi", "Adele",
+    "Will Smith", "Jennifer Lawrence", "Timothée Chalamet", "Scarlett Johansson"
+  ],
+  "puzzles": [
+    {
+      "answer": "Keanu Reeves",
+      "aliases": ["Keanu"],
+      "hint": "Actor",
+      "images": ["images/keanu-reeves/1.jpg", "images/keanu-reeves/2.jpg", "images/keanu-reeves/3.jpg"]
+    },
+    {
+      "answer": "Taylor Swift",
+      "aliases": ["Taylor"],
+      "hint": "Singer-songwriter",
+      "images": ["images/taylor-swift/1.jpg", "images/taylor-swift/2.jpg", "images/taylor-swift/3.jpg", "images/taylor-swift/4.jpg"]
+    },
+    {
+      "answer": "Zendaya",
+      "aliases": ["Zendaya Coleman"],
+      "hint": "Actor and singer",
+      "images": ["images/zendaya/1.jpg", "images/zendaya/2.jpg", "images/zendaya/3.jpg"]
+    }
+  ]
+}
