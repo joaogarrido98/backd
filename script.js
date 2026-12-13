@@ -3,7 +3,7 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
-let data, names, puzzle, st, dayNo, idx, practice = false, view = 0, sel = -1;
+let data, names, puzzle, st, dayNo, idx, practice = false, sel = -1;
 
 init();
 
@@ -25,22 +25,18 @@ function start(i, pr) {
   practice = pr; puzzle = data.puzzles[i];
   st = pr ? { guesses: [], done: false } : get('backd:' + dayNo, { guesses: [], done: false });
   $('sub').textContent = pr ? 'Practice round' : 'Daily puzzle #' + Math.max(dayNo + 1, 1);
-  view = unlocked() - 1;
   render();
 }
 
 const wrongs = () => st.guesses.filter(g => !g.ok).length;
-const unlocked = () => st.done ? puzzle.images.length : Math.min(wrongs() + 1, puzzle.images.length);
 const won = () => st.guesses.some(g => g.ok);
 
 function render() {
-  const n = unlocked(); view = Math.min(view, n - 1);
   $('guessError').hidden = true;
-  const img = $('photo'), ph = $('ph'), src = puzzle.images[view];
+  const img = $('photo'), ph = $('ph'), src = puzzle.images[0];
   ph.hidden = true; img.hidden = false;
   img.onerror = () => { img.hidden = true; ph.hidden = false; ph.innerHTML = '<span>Add image: ' + esc(src) + '</span>'; };
   img.src = src;
-  $('dots').innerHTML = puzzle.images.map((_, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}" class="${i === view ? 'on' : ''}" ${i >= n ? 'disabled' : ''}>${i + 1}</button>`).join('');
   $('hint').textContent = (wrongs() >= 2 || st.done) && puzzle.hint ? 'Hint: ' + puzzle.hint : '';
   $('guesses').innerHTML = Array.from({ length: TRIES }, (_, i) => {
     const g = st.guesses[i];
@@ -54,21 +50,20 @@ function render() {
   }
 }
 
-function guess(text, skip) {
+function guess(text) {
   if (st.done) return;
   text = text.trim();
-  if (!skip && !text) return;
-  if (!skip && st.guesses.some(g => g.t !== 'Skipped' && norm(g.t) === norm(text))) {
+  if (!text) return;
+  if (st.guesses.some(g => g.t !== 'Skipped' && norm(g.t) === norm(text))) {
     $('guessError').textContent = 'You already tried that guess.';
     $('guessError').hidden = false;
     return;
   }
   $('guessError').hidden = true;
-  const ok = !skip && [puzzle.answer, ...(puzzle.aliases || [])].some(a => norm(a) === norm(text));
-  st.guesses.push({ t: skip ? 'Skipped' : text, ok });
+  const ok = [puzzle.answer, ...(puzzle.aliases || [])].some(a => norm(a) === norm(text));
+  st.guesses.push({ t: text, ok });
   if (ok || st.guesses.length >= TRIES) { st.done = true; if (!practice) record(ok); }
   if (!practice) put('backd:' + dayNo, st);
-  view = unlocked() - 1;
   $('guess').value = ''; $('list').hidden = true;
   render();
 }
@@ -90,8 +85,7 @@ function suggest() {
 
 function bind() {
   const input = $('guess'), ul = $('list');
-  $('form').addEventListener('submit', e => { e.preventDefault(); guess(input.value, false); });
-  $('skip').onclick = () => guess('', true);
+  $('form').addEventListener('submit', e => { e.preventDefault(); guess(input.value); });
   input.addEventListener('input', () => { $('guessError').hidden = true; suggest(); });
   input.addEventListener('blur', () => setTimeout(() => ul.hidden = true, 120));
   input.addEventListener('keydown', e => {
@@ -107,10 +101,6 @@ function bind() {
   });
   ul.addEventListener('mousedown', e => {
     if (e.target.tagName === 'LI') { e.preventDefault(); input.value = e.target.textContent; ul.hidden = true; input.focus(); }
-  });
-  $('dots').addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (b && !b.disabled) { view = +b.dataset.i; render(); }
   });
   $('more').onclick = () => {
     const n = data.puzzles.length;

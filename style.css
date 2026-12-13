@@ -163,34 +163,6 @@ input:focus-visible {
     z-index: 1
 }
 
-#dots {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin: 12px 0 4px
-}
-
-#dots button {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--chalk);
-    border-color: var(--line)
-}
-
-#dots button.on {
-    background: var(--spot);
-    color: #2a0620;
-    border-color: var(--spot)
-}
-
-#dots button:disabled {
-    opacity: .35;
-    cursor: default
-}
-
 #hint {
     min-height: 1.4em;
     text-align: center;
@@ -228,7 +200,7 @@ input:focus-visible {
 
 #form {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     gap: 8px
 }
 
