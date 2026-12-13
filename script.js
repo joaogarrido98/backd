@@ -2,13 +2,15 @@ const TRIES = 5, $ = id => document.getElementById(id);
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
 let data, names, puzzle, st, dayNo, idx, practice = false, view = 0, sel = -1;
 
 init();
 
 async function init() {
-  try { data = await (await fetch('data/puzzles.json')).json(); }
+  try {
+    data = await (await fetch('data/puzzles.json')).json();
+  }
   catch { $('sub').textContent = "Couldn't load data/puzzles.json. Run a local server (python -m http.server) or use GitHub Pages."; return; }
   names = [...new Set([...(data.names || []), ...data.puzzles.map(p => p.answer)])].sort();
   const t = new Date(), [y, m, d] = data.startDate.split('-').map(Number);
@@ -33,6 +35,7 @@ const won = () => st.guesses.some(g => g.ok);
 
 function render() {
   const n = unlocked(); view = Math.min(view, n - 1);
+  $('guessError').hidden = true;
   const img = $('photo'), ph = $('ph'), src = puzzle.images[view];
   ph.hidden = true; img.hidden = false;
   img.onerror = () => { img.hidden = true; ph.hidden = false; ph.innerHTML = '<span>Add image: ' + esc(src) + '</span>'; };
@@ -55,6 +58,12 @@ function guess(text, skip) {
   if (st.done) return;
   text = text.trim();
   if (!skip && !text) return;
+  if (!skip && st.guesses.some(g => g.t !== 'Skipped' && norm(g.t) === norm(text))) {
+    $('guessError').textContent = 'You already tried that guess.';
+    $('guessError').hidden = false;
+    return;
+  }
+  $('guessError').hidden = true;
   const ok = !skip && [puzzle.answer, ...(puzzle.aliases || [])].some(a => norm(a) === norm(text));
   st.guesses.push({ t: skip ? 'Skipped' : text, ok });
   if (ok || st.guesses.length >= TRIES) { st.done = true; if (!practice) record(ok); }
@@ -83,7 +92,7 @@ function bind() {
   const input = $('guess'), ul = $('list');
   $('form').addEventListener('submit', e => { e.preventDefault(); guess(input.value, false); });
   $('skip').onclick = () => guess('', true);
-  input.addEventListener('input', suggest);
+  input.addEventListener('input', () => { $('guessError').hidden = true; suggest(); });
   input.addEventListener('blur', () => setTimeout(() => ul.hidden = true, 120));
   input.addEventListener('keydown', e => {
     const items = [...ul.children];

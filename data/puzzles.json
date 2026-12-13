@@ -4,26 +4,32 @@
     "Keanu Reeves", "Taylor Swift", "Zendaya", "Tom Hanks", "Beyoncé", "Brad Pitt",
     "Rihanna", "Leonardo DiCaprio", "Margot Robbie", "Dwayne Johnson", "Billie Eilish",
     "Ryan Gosling", "Emma Watson", "Cristiano Ronaldo", "Lionel Messi", "Adele",
-    "Will Smith", "Jennifer Lawrence", "Timothée Chalamet", "Scarlett Johansson"
+    "Will Smith", "Jennifer Lawrence", "Timothée Chalamet", "Scarlett Johansson",
+    "Ariana Grande", "Dua Lipa", "Drake", "The Weeknd", "Harry Styles", "Ed Sheeran",
+    "Olivia Rodrigo", "Sabrina Carpenter", "Lady Gaga", "Bruno Mars", "Justin Bieber",
+    "Miley Cyrus", "Selena Gomez", "Shakira", "Bad Bunny", "Doja Cat", "SZA",
+    "Kendrick Lamar", "Eminem", "Serena Williams", "LeBron James", "Stephen Curry",
+    "Simone Biles", "Naomi Osaka", "Kylian Mbappé", "Neymar", "David Beckham",
+    "Oprah Winfrey", "Gordon Ramsay", "MrBeast"
   ],
   "puzzles": [
     {
       "answer": "Keanu Reeves",
       "aliases": ["Keanu"],
       "hint": "Actor",
-      "images": ["images/keanu-reeves/1.jpg", "images/keanu-reeves/2.jpg", "images/keanu-reeves/3.jpg"]
+      "images": ["images/keanu-reeves/1.jpg"]
     },
     {
       "answer": "Taylor Swift",
       "aliases": ["Taylor"],
       "hint": "Singer-songwriter",
-      "images": ["images/taylor-swift/1.jpg", "images/taylor-swift/2.jpg", "images/taylor-swift/3.jpg", "images/taylor-swift/4.jpg"]
+      "images": ["images/taylor-swift/1.jpg"]
     },
     {
       "answer": "Zendaya",
       "aliases": ["Zendaya Coleman"],
       "hint": "Actor and singer",
-      "images": ["images/zendaya/1.jpg", "images/zendaya/2.jpg", "images/zendaya/3.jpg"]
+      "images": ["images/zendaya/1.jpg"]
     }
   ]
 }
