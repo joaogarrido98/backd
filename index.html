@@ -13,27 +13,33 @@
   <button id="statsBtn" class="ghost" type="button">Stats</button>
 </header>
 <main>
-  <div id="stage">
-    <img id="photo" alt="A celebrity photographed from behind">
-    <div id="ph" hidden></div>
+  <div id="layout">
+    <section id="visual">
+      <div id="stage">
+        <img id="photo" alt="A celebrity photographed from behind">
+        <div id="ph" hidden></div>
+      </div>
+      <div id="dots"></div>
+    </section>
+    <section id="play">
+      <p id="hint"></p>
+      <div id="guesses"></div>
+      <form id="form" autocomplete="off">
+        <div class="combo">
+          <input id="guess" type="text" placeholder="Who is it? Type a name" aria-label="Your guess">
+          <ul id="list" hidden></ul>
+        </div>
+        <button class="primary">Guess</button>
+        <button type="button" id="skip" class="ghost">Skip</button>
+      </form>
+      <section id="end" hidden>
+        <p id="result"></p>
+        <h2 id="answer"></h2>
+        <div class="btns"><button id="share" class="primary" type="button">Copy result</button><button id="more" class="ghost" type="button">Play another</button></div>
+        <p class="small" id="next"></p>
+      </section>
+    </section>
   </div>
-  <div id="dots"></div>
-  <p id="hint"></p>
-  <div id="guesses"></div>
-  <form id="form" autocomplete="off">
-    <div class="combo">
-      <input id="guess" type="text" placeholder="Who is it? Type a name" aria-label="Your guess">
-      <ul id="list" hidden></ul>
-    </div>
-    <button class="primary">Guess</button>
-    <button type="button" id="skip" class="ghost">Skip</button>
-  </form>
-  <section id="end" hidden>
-    <p id="result"></p>
-    <h2 id="answer"></h2>
-    <div class="btns"><button id="share" class="primary" type="button">Copy result</button><button id="more" class="ghost" type="button">Play another</button></div>
-    <p class="small" id="next"></p>
-  </section>
 </main>
 <dialog id="stats"><h2>Your stats</h2><div id="statsBody"></div><form method="dialog"><button class="primary">Close</button></form></dialog>
 <script src="script.js"></script>

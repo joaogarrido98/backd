@@ -1,15 +1,19 @@
 :root{--plum:#240f33;--velvet:#44195a;--pink:#ff4f9a;--spot:#fff3b0;--chalk:#f6f0ff;--mute:#a893c4;--ok:#5eead4;--bad:#ff7a8a;--line:#5a2f74}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--chalk);background:linear-gradient(180deg,var(--velvet),var(--plum) 420px) var(--plum);font:16px/1.45 'Instrument Sans',system-ui,sans-serif}
-header,main{max-width:420px;margin:0 auto;padding:0 16px}
+header,main{max-width:1120px;margin:0 auto;padding:0 24px}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;padding-bottom:10px}
+main{padding-top:8px;padding-bottom:32px}
+#layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr);gap:32px;align-items:start}
+#visual{min-width:0}
+#play{min-width:0;padding-top:10px}
 h1{margin:0;font:800 2.6rem/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.04em}
 #sub{margin:2px 0 0;color:var(--mute);font-size:.9rem}
 button{font:600 1rem 'Instrument Sans',system-ui,sans-serif;border-radius:12px;padding:12px 16px;cursor:pointer;border:2px solid transparent}
 .primary{background:var(--pink);color:#2a0620}
 .ghost{background:transparent;color:var(--chalk);border-color:var(--line)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
-#stage{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:2px solid var(--line);background:radial-gradient(ellipse at 50% 0,rgba(255,243,176,.55),rgba(255,243,176,0) 60%),#150820;box-shadow:0 0 60px rgba(255,243,176,.12)}
+#stage{position:relative;aspect-ratio:4/5;max-height:min(76vh,760px);border-radius:22px;overflow:hidden;border:2px solid var(--line);background:radial-gradient(ellipse at 50% 0,rgba(255,243,176,.55),rgba(255,243,176,0) 60%),#150820;box-shadow:0 0 60px rgba(255,243,176,.12)}
 #photo,#ph{position:absolute;inset:0;width:100%;height:100%}
 #photo{object-fit:cover}
 #photo[hidden],#ph[hidden]{display:none}
@@ -44,4 +48,5 @@ dialog h2{margin-top:0}
 #statsBody{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:12px 0 18px}
 #statsBody b{display:block;font:800 1.8rem 'Bricolage Grotesque',system-ui,sans-serif}
 #statsBody span{font-size:.75rem;color:var(--mute)}
+@media(max-width:760px){header,main{max-width:460px;padding-left:16px;padding-right:16px}main{padding-top:4px}#layout{grid-template-columns:1fr;gap:12px}#play{padding-top:0}#stage{max-height:none}}
 @media(prefers-reduced-motion:no-preference){#photo{animation:fade .35s}@keyframes fade{from{opacity:0}}}
